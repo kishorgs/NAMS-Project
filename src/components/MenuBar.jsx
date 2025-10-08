@@ -1,38 +1,90 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 export default function MenuBar() {
   const menuItems = [
     {
-      label: "NAMS Products",
+      label: "NAMS PRODUCTS",
       subtitle: "",
       link: "https://vyaparapp.in/store/nammasristiallinone2",
       dropdown: [
-        { name: "ALL GROCERY & FOODS", link: "https://api1.vyaparapp.in/store/nammasristiallinone2/items/share_2e1939" },
-        { name: "BEAUTY & PERSONAL CARE", link: "https://api1.vyaparapp.in/store/nammasristiallinone2/items/share_2ca3e7" },
-        { name: "COFFEE, TEA & BEVERAGES", link: "https://api1.vyaparapp.in/store/nammasristiallinone2/items/share_224905" },
-        { name: "HEALTH, DIET & NUTRITION", link: "https://api1.vyaparapp.in/store/nammasristiallinone2/items/share_01d64d" },
-        { name: "SNACKS", link: "https://api1.vyaparapp.in/store/nammasristiallinone2/items/share_67d648" },
+        {
+          name: "ALL GROCERY & FOODS",
+          link: "https://api1.vyaparapp.in/store/nammasristiallinone2/items/share_2e1939",
+        },
+        {
+          name: "BEAUTY & PERSONAL CARE",
+          link: "https://api1.vyaparapp.in/store/nammasristiallinone2/items/share_2ca3e7",
+        },
+        {
+          name: "COFFEE, TEA & BEVERAGES",
+          link: "https://api1.vyaparapp.in/store/nammasristiallinone2/items/share_224905",
+        },
+        {
+          name: "HEALTH, DIET & NUTRITION",
+          link: "https://api1.vyaparapp.in/store/nammasristiallinone2/items/share_01d64d",
+        },
+        {
+          name: "SNACKS",
+          link: "https://api1.vyaparapp.in/store/nammasristiallinone2/items/share_67d648",
+        },
+        {
+          name: "KERAMRUTH PRODUCTS",
+          link: "https://erp.keramruth.com",
+        },
       ],
     },
     {
-      label: "NAMS Services",
+      label: "NAMS SERVICES",
       subtitle: "",
       link: "https://api1.vyaparapp.in/store/nammasristiallinone2/items/share_1de1bd",
       dropdown: [
-        { name: "BOOK CATALOGUE/KANNADA", link: "https://api1.vyaparapp.in/store/nammasristiallinone2/items/share_735db8" },
-        { name: "INDIAN POST OFFICE", link: "https://api1.vyaparapp.in/store/nammasristiallinone2/items/share_8abb13" },
+        {
+          name: "BOOK CATALOGUE/KANNADA",
+          link: "https://api1.vyaparapp.in/store/nammasristiallinone2/items/share_735db8",
+        },
+        {
+          name: "INDIAN POST OFFICE",
+          link: "https://api1.vyaparapp.in/store/nammasristiallinone2/items/share_8abb13",
+        },
       ],
     },
-    { label: "NAMS (Distribution)", subtitle: "WHOLE SALE", link: "/bulk-orders" },
-    { label: "NAMS (Supplier)", subtitle: "Brands", link: "https://vyaparapp.in/store/namssd" },
-    { label: "NAMS", subtitle: "HELP CENTER", link: "/customer-services" },
-    { label: "Join NAMS", subtitle: "Zero Investment", link: "/login" },
+    {
+      label: "NAMS PRODUCTS",
+      subtitle: "WHOLE SALE",
+      link: "https://vyaparapp.in/store/namsdistribution",
+    },
+    {
+      label: "NAMS (SUPPLIER)",
+      subtitle: "Brands",
+      link: "https://vyaparapp.in/store/namssuppliers",
+      dropdown: [
+        { name: "NAMS-FPO", link: "https://api1.vyaparapp.in/store/namssuppliers/items/share_d9b7f8" },
+        { name: "NAMS-KERAMRUTH", link: "https://api1.vyaparapp.in/store/namssuppliers/items/share_46cf8e" },
+        { name: "NAMS-NOFH", link: "https://api1.vyaparapp.in/store/namssuppliers/items/share_f35696" },
+        { name: "NAMS-AAVISHJIA", link: "https://api1.vyaparapp.in/store/namssuppliers/items/share_f617ed" },
+        { name: "NAMS-DXN", link: "https://api1.vyaparapp.in/store/namssuppliers/items/share_605ee0" }
+      ],
+    },
+    {
+      label: "NAMS",
+      subtitle: "HELP CENTER",
+      link: "#",
+      dropdown: [
+        { name: "ADMIN SUPPORT", subtitle: "6366354532", link: "tel:6366354532" },
+        { name: "PRODUCT TECHNICAL SUPPORT", subtitle: "6366354533", link: "tel:6366354533" },
+        { name: "CUSTOMER CARE", subtitle: "6366354534", link: "tel:6366354534" },
+        { name: "NAMS SERVICES", subtitle: "6366354536", link: "tel:6366354536" },
+      ],
+    },
+    { label: "JOIN NAMS", subtitle: "Zero Investment", link: "/login" },
   ];
 
-  const openInNewTab = (url) => window.open(url, "_blank", "noopener,noreferrer");
-
   const [open, setOpen] = useState(false);
-  const [openDropdown, setOpenDropdown] = useState(null); // mobile dropdown tracker
+  const [openDropdown, setOpenDropdown] = useState(null);
+  const navigate = useNavigate();
+
+  const openInNewTab = (url) => window.open(url, "_blank", "noopener,noreferrer");
 
   const toggleDropdown = (index) => {
     setOpenDropdown(openDropdown === index ? null : index);
@@ -41,9 +93,10 @@ export default function MenuBar() {
   return (
     <nav className="bg-blue-600 text-white">
       <div className="max-w-6xl mx-auto px-4 lg:max-w-none lg:mx-0 lg:px-6">
-        <div className="flex items-center justify-between h-14">
-          <div className="flex items-center">
-            <div className="text-lg font-bold">NAMS</div>
+        <div className="flex items-center justify-center h-14 px-4 lg:px-6">
+          {/* Left Side (can add logo if needed) */}
+          <div className="flex-shrink-0">
+            {/* Optional: Logo */}
           </div>
 
           {/* Desktop Menu */}
@@ -51,29 +104,38 @@ export default function MenuBar() {
             {menuItems.map((item, index) => (
               <div className="relative group" key={index}>
                 <button
-                  onClick={() => openInNewTab(item.link)}
+                  onClick={() => {
+                    if (item.label === "JOIN NAMS") navigate('/join');
+                    else openInNewTab(item.link);
+                  }}
                   className="flex flex-col items-center text-white font-semibold px-3 py-2 rounded hover:bg-blue-700 transition"
                 >
                   <div className="flex items-center space-x-1">
                     <span className="text-sm">{item.label}</span>
                     {item.dropdown && <span className="text-xs">▼</span>}
                   </div>
-                  {item.subtitle && <span className="text-xs text-blue-100 opacity-90">{item.subtitle}</span>}
+                  {item.subtitle && (
+                    <span className="text-xs text-blue-100 opacity-90">{item.subtitle}</span>
+                  )}
                 </button>
 
+                {/* Dropdown */}
                 {item.dropdown && (
-                  <div className="hidden group-hover:flex flex-col absolute top-full left-0 mt-2 bg-white rounded shadow z-50 min-w-[220px]">
-                    {item.dropdown.map((sub, i) => (
-                      <a
-                        key={i}
-                        href={sub.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
-                      >
-                        {sub.name}
-                      </a>
-                    ))}
+                  <div className="absolute left-0 pt-2 hidden group-hover:block z-50">
+                    <div className="bg-white text-black rounded shadow-lg min-w-[220px]">
+                      {item.dropdown.map((sub, i) => (
+                        <a
+                          key={i}
+                          href={sub.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="block px-4 py-2 hover:bg-blue-100 first:rounded-t last:rounded-b"
+                        >
+                          <div className="font-medium text-gray-800">{sub.name}</div>
+                          {sub.subtitle && <div className="text-xs text-gray-600">{sub.subtitle}</div>}
+                        </a>
+                      ))}
+                    </div>
                   </div>
                 )}
               </div>
@@ -81,22 +143,37 @@ export default function MenuBar() {
           </div>
 
           {/* Mobile Hamburger */}
-          <div className="md:hidden">
+          <div className="md:hidden flex justify-end flex-1">
             <button
-              onClick={() => setOpen((v) => !v)}
+              onClick={() => setOpen(!open)}
               className="p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-white"
-              aria-expanded={open}
             >
-              <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg
+                className="h-6 w-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
                 {open ? (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M6 18L18 6M6 6l12 12"
+                  />
                 ) : (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M4 6h16M4 12h16M4 18h16"
+                  />
                 )}
               </svg>
             </button>
           </div>
         </div>
+
       </div>
 
       {/* Mobile Menu */}
@@ -106,12 +183,20 @@ export default function MenuBar() {
             {menuItems.map((item, idx) => (
               <div key={idx} className="border-b border-blue-500/40">
                 <button
-                  onClick={() => (item.dropdown ? toggleDropdown(idx) : openInNewTab(item.link))}
+                  onClick={() => {
+                    if (item.dropdown) toggleDropdown(idx);
+                    else if (item.label === "JOIN NAMS") navigate('/join');
+                    else openInNewTab(item.link);
+                  }}
                   className="w-full text-left text-white px-2 py-3 flex justify-between items-center"
                 >
                   <div>
                     <span className="font-semibold">{item.label}</span>
-                    {item.subtitle && <div className="text-xs text-blue-100 opacity-90">{item.subtitle}</div>}
+                    {item.subtitle && (
+                      <div className="text-xs text-blue-100 opacity-90">
+                        {item.subtitle}
+                      </div>
+                    )}
                   </div>
                   {item.dropdown && (
                     <span
@@ -124,17 +209,22 @@ export default function MenuBar() {
                   )}
                 </button>
 
-                {item.dropdown && openDropdown === idx && (
-                  <div className="bg-blue-50 text-gray-800">
+                {openDropdown === idx && item.dropdown && (
+                  <div className="bg-blue-700/90">
                     {item.dropdown.map((sub, i) => (
                       <a
                         key={i}
                         href={sub.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="block px-4 py-2 text-sm hover:bg-blue-100"
+                        className="block px-4 py-2 text-sm hover:bg-blue-500"
                       >
-                        {sub.name}
+                        <div className="font-medium text-white">{sub.name}</div>
+                        {sub.subtitle && (
+                          <div className="text-xs text-blue-200">
+                            {sub.subtitle}
+                          </div>
+                        )}
                       </a>
                     ))}
                   </div>
@@ -144,6 +234,7 @@ export default function MenuBar() {
           </div>
         </div>
       )}
+      {/* navigation handles opening the join page */}
     </nav>
   );
 }
