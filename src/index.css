@@ -1,0 +1,29 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* App-level customizations (small overrides) */
+html, body, #root {
+  height: 100%;
+}
+
+/* Hide scrollbar for webkit (optional) */
+body::-webkit-scrollbar { display: none; }
+
+/* Calligraphy / brand font */
+:root {
+  --brand-calligraphy: 'Great Vibes', cursive;
+}
+
+/* Use the more formal Playfair Display for headings and brand elements */
+h1, h2, .main-title, .center-title, .footer-title {
+  font-family: 'Playfair Display', serif;
+}
+
+/* If you still want the decorative calligraphy for specific elements, use .brand-calligraphy */
+.brand-calligraphy {
+  font-family: var(--brand-calligraphy);
+}
+
+
