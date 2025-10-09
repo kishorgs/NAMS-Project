@@ -3,14 +3,14 @@ import IskconLogo from "../images/Iskcon-hubli.png";
 import ChaithanyaNGO from "../images/Chaithanya-ngo.jpg";
 import ProvistionLogo from "../images/Provision.jpeg";
 import SogaliTota from "../images/Sogali-tota.jpeg";
-import nams_logo from "../images/nams_logo_1.jpg";
+import nams_logo from "../images/NAMS_logo_Kannada.png";
 
 export default function NamsServices() {
   const logos = [IskconLogo, ChaithanyaNGO, ProvistionLogo, SogaliTota];
 
   return (
-    <section className="py-8 px-4 bg-white flex flex-col items-center justify-center text-center">
-      <h2 className="text-xl md:text-2xl font-bold mb-6">NAMS SERVICES</h2>
+    <section className="pt-8 pb-0 px-4 bg-white flex flex-col items-center justify-center text-center">
+      <h2 className="text-2xl md:text-2xl font-bold mb-6 text-brown">NAMS SERVICES</h2>
 
       {/* Center the logos grid */}
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6 place-items-center mx-auto">
@@ -25,13 +25,13 @@ export default function NamsServices() {
       </div>
 
       {/* Footer logo and name */}
-      <div className="flex flex-col sm:flex-row items-center justify-center mt-8 space-y-3 sm:space-y-0 sm:space-x-4">
+      <div className="flex flex-row sm:flex-row items-center justify-center mt-8 space-y-0 sm:space-y-0 sm:space-x-0">
         <img
           src={nams_logo}
           alt="Footer Logo"
-          className="h-20 w-20 rounded-full"
+          className="h-32 w-32 md:h-48 md:w-48 lg:h-48 lg:w-48 rounded-full object-cover"
         />
-        <h1 className="text-lg md:text-xl font-extrabold">NAMS</h1>
+        <h1 className="text-2xl md:text-xl font-extrabold text-brown">NAMS</h1>
       </div>
     </section>
   );

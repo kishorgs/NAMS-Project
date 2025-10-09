@@ -8,6 +8,10 @@ module.exports = {
       fontFamily: {
         brand: ["'Playfair Display'", 'serif'],
       },
+      colors: {
+        brown: '#a52a2a',
+        aliceBlue: '#87CEEB', // or your preferred brown shade
+      },
     },
   },
   plugins: [],

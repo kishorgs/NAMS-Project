@@ -63,15 +63,36 @@ export default function UserForm() {
   }, [toast]);
 
   return (
-    <div className="min-h-screen w-full bg-gradient-to-br from-blue-100 to-blue-300">
+    <div className="min-h-screen w-full bg-white">
       <div className="relative min-h-screen">
-        {/* Back button */}
-        <button
-          onClick={() => navigate(-1)}
-          className="absolute left-4 top-4 bg-white/90 hover:bg-white px-3 py-1 rounded-md text-sm text-gray-800 shadow z-10"
-        >
-          ← Back
-        </button>
+        <div className="w-full px-4 py-4">
+          {/* Back button */}
+          <button
+            onClick={() => navigate(-1)}
+            className="absolute left-4 top-4 bg-white/90 hover:bg-white px-3 py-1 rounded-md text-sm text-gray-800 shadow z-10"
+          >
+            ← Back
+          </button>
+        </div>
+
+        <div className="w-full justify-center items-center text-center mt-8 flex flex-col">
+          <button
+            className="mb-6 px-5 py-2 bg-blue-500 text-white rounded-md font-semibold hover:bg-blue-700 transition"
+            type="button"
+            onClick={() => window.open('https://wa.me/916366354532?text=I%20am%20interested%20in%20Business%20or%20Career%20opportunities', '_blank', 'noopener noreferrer')}
+          >
+            Ask me anything!
+          </button>
+          <button
+            className="mb-6 px-5 py-2 bg-blue-500 text-white rounded-md font-semibold hover:bg-blue-700 transition"
+            type="button"
+            onClick={() => window.open('https://wa.me/916366354532?text=I%20am%20interested%20in%20Business%20or%20Career%20opportunities', '_blank', 'noopener noreferrer')}
+          >
+             Get career / business opportunities
+          </button>
+        </div>
+
+        <h6 className="text-center">OR</h6>
 
         {/* Toast */}
         {toast && (
