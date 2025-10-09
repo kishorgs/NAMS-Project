@@ -106,7 +106,7 @@ export default function MenuBar() {
         <div className="flex items-center justify-between h-14 px-4 lg:px-6">
           {/* Left Side (can add logo if needed) */}
           <div className="flex-shrink-0">
-            <span className="text-white font-semibold text-2xl">nampro.com</span>
+            <span className="text-white font-semibold text-2xl">namspro.com</span>
           </div>
 
           {/* Desktop Menu */}
