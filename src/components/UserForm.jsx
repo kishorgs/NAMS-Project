@@ -32,7 +32,7 @@ export default function UserForm() {
     if (!validate()) return;
 
     try {
-      const res = await axios.post("http://localhost:5000/api/users", formData);
+      await axios.post("http://localhost:5000/api/users", formData);
       setToast({ type: "success", text: "Submitted successfully" });
       handleCancel();
     } catch (err) {
