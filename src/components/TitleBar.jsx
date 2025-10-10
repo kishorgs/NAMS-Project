@@ -24,7 +24,7 @@ export default function TitleBar() {
           .marquee-content {
             display: inline-block;
             white-space: nowrap;
-            padding-right: 2rem;
+            padding-right: 8rem;
             animation: marquee 30s linear infinite;
             will-change: transform;
           }
