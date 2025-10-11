@@ -1,11 +1,12 @@
 import React from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import TitleBar from "./components/TitleBar";
 import MenuBar from "./components/MenuBar";
 import PartnersGrid from "./components/PartnersGrid";
 import Footer from "./components/Footer";
 import NamsServices from "./components/NamsServices";
 import UserForm from "./components/UserForm";
+import InfoPage from "./components/InfoPage";
 
 function App() {
   return (
@@ -14,6 +15,12 @@ function App() {
         path="/join"
         element={<UserForm />}
       />
+
+      {/* Redirect legacy /login path to /join */}
+      <Route path="/login" element={<Navigate to="/join" replace />} />
+
+  {/* About / info page */}
+  <Route path="/info-page" element={<InfoPage />} />
 
       <Route
         path="/"

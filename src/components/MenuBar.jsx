@@ -87,7 +87,7 @@ export default function MenuBar() {
         { name: "CHAT", subtitle: "6366354532", link: "https://wa.me/6366354532" },
       ],
     },
-    { label: "JOIN NAMS", subtitle: "Zero Investment", link: "/login" },
+    { label: "WHAT IS NAMS?", subtitle: "Zero Investment", link: "/login" },
   ];
 
   const [open, setOpen] = useState(false);
@@ -105,7 +105,7 @@ export default function MenuBar() {
       <div className="max-w-6xl mx-auto px-4 lg:max-w-none lg:mx-0 lg:px-6">
         <div className="flex items-center justify-between h-14 px-4 lg:px-6">
           {/* Left Side (can add logo if needed) */}
-          <div className="flex-shrink-0">
+          <div className="flex-shrink-0 flex flex-row gap-10 items-center ">
             <span className="text-white font-semibold text-2xl">namspro.com</span>
           </div>
 
