@@ -6,6 +6,7 @@ import PartnersGrid from "./components/PartnersGrid";
 import Footer from "./components/Footer";
 import NamsServices from "./components/NamsServices";
 import UserForm from "./components/UserForm";
+import InfoPage from "./components/InfoPage";
 
 function App() {
   return (
@@ -14,6 +15,9 @@ function App() {
         path="/join"
         element={<UserForm />}
       />
+
+  {/* About / info page */}
+  <Route path="/info-page" element={<InfoPage />} />
 
       <Route
         path="/"

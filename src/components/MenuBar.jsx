@@ -1,13 +1,24 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { IoMenu } from "react-icons/io5";
+import { IoCloseSharp } from "react-icons/io5";
 
 export default function MenuBar() {
   const menuItems = [
+    {
+      label: "What is NAMS?",
+      subtitle: "Know us",
+      link: "/info-page"
+    },
     {
       label: "NAMS PRODUCTS",
       subtitle: "",
       link: "https://vyaparapp.in/store/nammasristiallinone2",
       dropdown: [
+        {
+          name: "ALL PRODUCTS",
+          link: "https://vyaparapp.in/store/nammasristiallinone2",
+        },
         {
           name: "ALL GROCERY & FOODS",
           link: "https://api1.vyaparapp.in/store/nammasristiallinone2/items/share_2e1939",
@@ -40,6 +51,10 @@ export default function MenuBar() {
       link: "https://api1.vyaparapp.in/store/nammasristiallinone2/items/share_1de1bd",
       dropdown: [
         {
+          name: "ALL SERVICES",
+          link: "https://api1.vyaparapp.in/store/nammasristiallinone2/items/share_1de1bd",
+        },
+        {
           name: "BOOK CATALOGUE/KANNADA",
           link: "https://api1.vyaparapp.in/store/nammasristiallinone2/items/share_735db8",
         },
@@ -59,6 +74,7 @@ export default function MenuBar() {
       subtitle: "Brands",
       link: "https://vyaparapp.in/store/namssuppliers",
       dropdown: [
+        { name: "NAMS BRANDS", link: "https://vyaparapp.in/store/namssuppliers" },
         { name: "NAMS-FPO", link: "https://api1.vyaparapp.in/store/namssuppliers/items/share_d9b7f8" },
         { name: "NAMS-KERAMRUTH", link: "https://api1.vyaparapp.in/store/namssuppliers/items/share_46cf8e" },
         { name: "NAMS-NOFH", link: "https://api1.vyaparapp.in/store/namssuppliers/items/share_f35696" },
@@ -75,9 +91,10 @@ export default function MenuBar() {
         { name: "PRODUCT TECHNICAL SUPPORT", subtitle: "6366354533", link: "tel:6366354533" },
         { name: "CUSTOMER CARE", subtitle: "6366354534", link: "tel:6366354534" },
         { name: "NAMS SERVICES", subtitle: "6366354536", link: "tel:6366354536" },
+        { name: "CHAT", subtitle: "6366354532", link: "https://wa.me/6366354532" },
       ],
     },
-    { label: "JOIN NAMS", subtitle: "Zero Investment", link: "/login" },
+    { label: "JOIN NAMS", subtitle: "Zero Investment", link: "/join" },
   ];
 
   const [open, setOpen] = useState(false);
@@ -93,11 +110,12 @@ export default function MenuBar() {
   return (
     <nav className="bg-blue-600 text-white">
       <div className="max-w-6xl mx-auto px-4 lg:max-w-none lg:mx-0 lg:px-6">
-        <div className="flex items-center justify-center h-14 px-4 lg:px-6">
+        <div className="flex items-center justify-between h-14 px-4 lg:px-6">
           {/* Left Side (can add logo if needed) */}
-          <div className="flex-shrink-0">
-            {/* Optional: Logo */}
+         <div className="flex-shrink-0 flex flex-row gap-4 md:gap-10 items-center">
+            <span className="text-white font-semibold text-2xl">namspro.com</span>
           </div>
+
 
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center space-x-4">
@@ -105,8 +123,13 @@ export default function MenuBar() {
               <div className="relative group" key={index}>
                 <button
                   onClick={() => {
-                    if (item.label === "JOIN NAMS") navigate('/join');
-                    else openInNewTab(item.link);
+                    if (item.label === "JOIN NAMS") {
+                      navigate('/join');
+                    } else if (item.link.startsWith('/')) {
+                      navigate(item.link); 
+                    } else {
+                      openInNewTab(item.link); 
+                    }
                   }}
                   className="flex flex-col items-center text-white font-semibold px-3 py-2 rounded hover:bg-blue-700 transition"
                 >
@@ -142,36 +165,19 @@ export default function MenuBar() {
             ))}
           </div>
 
-          {/* Mobile Hamburger */}
-          <div className="md:hidden flex justify-end flex-1">
-            <button
-              onClick={() => setOpen(!open)}
-              className="p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-white"
-            >
-              <svg
-                className="h-6 w-6"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                {open ? (
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                ) : (
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M4 6h16M4 12h16M4 18h16"
-                  />
-                )}
-              </svg>
-            </button>
-          </div>
+        <div className="md:hidden flex justify-end flex-1">
+          <button
+            onClick={() => setOpen(!open)}
+            className="p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-white"
+          >
+            {open ? (
+              <IoCloseSharp className="h-6 w-6" />
+            ) : (
+              <IoMenu className="h-6 w-6" />
+            )}
+          </button>
+        </div>
+
         </div>
 
       </div>
@@ -186,7 +192,9 @@ export default function MenuBar() {
                   onClick={() => {
                     if (item.dropdown) toggleDropdown(idx);
                     else if (item.label === "JOIN NAMS") navigate('/join');
+                    else if (item.link.startsWith('/')) navigate(item.link);
                     else openInNewTab(item.link);
+
                   }}
                   className="w-full text-left text-white px-2 py-3 flex justify-between items-center"
                 >

@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import { FiArrowRight } from "react-icons/fi";
+import { FiArrowLeft } from "react-icons/fi";
 
 export default function UserForm() {
   const navigate = useNavigate();
@@ -31,8 +33,10 @@ export default function UserForm() {
     e.preventDefault();
     if (!validate()) return;
 
+    console.log(process.env.REACT_APP_API_URL)
+
     try {
-      const res = await axios.post("http://localhost:5000/api/users", formData);
+      await axios.post(`${process.env.REACT_APP_API_URL}/api/users`, formData);
       setToast({ type: "success", text: "Submitted successfully" });
       handleCancel();
     } catch (err) {
@@ -63,15 +67,54 @@ export default function UserForm() {
   }, [toast]);
 
   return (
-    <div className="min-h-screen w-full bg-gradient-to-br from-blue-100 to-blue-300">
+    <div className="min-h-screen w-full bg-white">
       <div className="relative min-h-screen">
-        {/* Back button */}
-        <button
-          onClick={() => navigate(-1)}
-          className="absolute left-4 top-4 bg-white/90 hover:bg-white px-3 py-1 rounded-md text-sm text-gray-800 shadow z-10"
-        >
-          ← Back
-        </button>
+        {/* Top Row: Back Button and Card */}
+        <div className="w-full px-4 py-4 flex items-center gap-4">
+          <button
+            onClick={() => navigate("/")}
+            className="flex-shrink-0 bg-white/90 hover:bg-white px-3 py-1 rounded-md text-sm text-gray-800 shadow flex items-center gap-1"
+          >
+            <FiArrowLeft className="text-gray-800" />
+            Back
+          </button>
+
+          {/* Info Card */}
+          <div
+            onClick={() => navigate('/info-page')}
+            className="flex-1 bg-gradient-to-r from-blue-50 to-blue-100 border border-blue-200 rounded-lg p-4 cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-100 relative"
+          >
+            <h3 className="text-lg font-bold text-blue-700 mb-1">
+              What is NAMS..?
+            </h3>
+            <p className="text-sm text-gray-600">
+              namma Sristi
+            </p>
+            <div className="absolute bottom-3 right-3">
+              <FiArrowRight className="text-blue-600 w-6 h-6 animate-bounce" />
+            </div>
+          </div>
+        </div>
+
+        {/* Buttons Below */}
+        <div className="w-full justify-center items-center text-center flex flex-col px-4 gap-4">
+          <button
+            className="px-5 py-2 bg-blue-500 text-white rounded-md font-semibold hover:bg-blue-700 transition"
+            type="button"
+            onClick={() => window.open('https://wa.me/916366354532?text=I%20am%20interested%20in%20Business%20or%20Career%20opportunities', '_blank', 'noopener noreferrer')}
+          >
+            Ask me anything!
+          </button>
+          <button
+            className="px-5 py-2 bg-blue-500 text-white rounded-md font-semibold hover:bg-blue-700 transition"
+            type="button"
+            onClick={() => window.open('https://wa.me/916366354532?text=I%20am%20interested%20in%20Business%20or%20Career%20opportunities', '_blank', 'noopener noreferrer')}
+          >
+             Get career / business opportunities
+          </button>
+        </div>
+
+        <h6 className="text-center my-4">OR</h6>
 
         {/* Toast */}
         {toast && (
