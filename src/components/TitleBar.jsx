@@ -1,13 +1,13 @@
-import React from "react";
+
 
 export default function TitleBar() {
   return (
-    <div className="bg-aliceBlue text-white py-3 overflow-hidden">
+    <div className="bg-gradient-to-r from-green-100 to-blue-100 text-green-800 py-3 overflow-hidden">
       <div className="marquee-container">
-        <div className="marquee-content font-brand text-lg md:text-base font-bold">
+        <div className="marquee-content font-brand text-sm md:text-base font-semibold">
           Stock units / Outlets : Kunnur , Hubli - 581193 | ISKCON Temple, Rayapur , Hubli-Dharwad road - 580009 | Seshadripuram , Shimoga - 577201 | ISKCON Temple, Vinobha Nagara Police chowki, Shimoga - 577204 | Athradi, Manipal Udupi - 576102 | Nagasandra, Bangalore - 560073
         </div>
-        <div className="marquee-content font-brand text-lg md:text-base font-bold">
+        <div className="marquee-content font-brand text-sm md:text-base font-semibold">
           Stock units / Outlets : Kunnur , Hubli - 581193 | ISKCON Temple, Rayapur , Hubli-Dharwad road - 580009 | Seshadripuram , Shimoga - 577201 | ISKCON Temple, Vinobha Nagara Police chowki, Shimoga - 577204 | Athradi, Manipal Udupi - 576102 | Nagasandra, Bangalore - 560073
         </div>
       </div>

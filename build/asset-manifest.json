@@ -1,0 +1,32 @@
+{
+  "files": {
+    "main.css": "/static/css/main.9f032d93.css",
+    "main.js": "/static/js/main.4abbd0a4.js",
+    "static/js/453.d6ffce74.chunk.js": "/static/js/453.d6ffce74.chunk.js",
+    "static/media/namsprosbi (2)_page-0001-1.jpg": "/static/media/namsprosbi (2)_page-0001-1.42019e143c7c16eac053.jpg",
+    "static/media/NAMS_logo_Kannada.png": "/static/media/NAMS_logo_Kannada.12ae52bde1cdb44e9939.png",
+    "static/media/NAMS_logo_English.png": "/static/media/NAMS_logo_English.29975685994c3e74f1fb.png",
+    "static/media/NOFH_logo.png": "/static/media/NOFH_logo.3a2fb3096952efc9d073.png",
+    "static/media/Ripponpet_FPO.jpeg": "/static/media/Ripponpet_FPO.1fee5ab226804b3ab57a.jpeg",
+    "static/media/Sogali-tota.jpeg": "/static/media/Sogali-tota.3d0e33d8532c2020d4c8.jpeg",
+    "static/media/swadeshi-disha-nutrifoods.webp": "/static/media/swadeshi-disha-nutrifoods.2f8bc9de439f50d1074f.webp",
+    "static/media/Automation flow.jpeg": "/static/media/Automation flow.0fae8d6d9229bd7888db.jpeg",
+    "static/media/Relations flow.jpeg": "/static/media/Relations flow.ddef38a63fed8610884f.jpeg",
+    "static/media/Keramruth-logo.webp": "/static/media/Keramruth-logo.1ea755a6f767136c65f3.webp",
+    "static/media/Iskcon-hubli.png": "/static/media/Iskcon-hubli.5eaa8aebca871d956233.png",
+    "static/media/Swadeshi-Disha_logo.webp": "/static/media/Swadeshi-Disha_logo.cf45ebbce582842a2307.webp",
+    "static/media/Swadeshi-Disha_herbs.webp": "/static/media/Swadeshi-Disha_herbs.420b2c976edd99d9dbae.webp",
+    "static/media/Provision.jpeg": "/static/media/Provision.2c0b97bb7380f2f77653.jpeg",
+    "static/media/nams locations qr code.png": "/static/media/nams locations qr code.49c58e9e6fcc2d27b470.png",
+    "static/media/Keeremadi-logo.jpeg": "/static/media/Keeremadi-logo.12dfc82d0a8066995625.jpeg",
+    "static/media/DXN_LOGO.png": "/static/media/DXN_LOGO.6f7037befd7baeea2bb9.png",
+    "index.html": "/index.html",
+    "main.9f032d93.css.map": "/static/css/main.9f032d93.css.map",
+    "main.4abbd0a4.js.map": "/static/js/main.4abbd0a4.js.map",
+    "453.d6ffce74.chunk.js.map": "/static/js/453.d6ffce74.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.9f032d93.css",
+    "static/js/main.4abbd0a4.js"
+  ]
+}

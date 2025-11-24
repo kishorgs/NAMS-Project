@@ -1,17 +1,21 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { IoMenu } from "react-icons/io5";
-import { IoCloseSharp } from "react-icons/io5";
+import { IoMenu, IoClose, IoChevronDown } from "react-icons/io5";
+import namsLogoEnglish from "../images/NAMS_logo_English.png";
 
 export default function MenuBar() {
   const menuItems = [
+    {
+      label: "Home",
+      link: "/"
+    },
     {
       label: "What is NAMS?",
       subtitle: "Know us",
       link: "/info-page"
     },
     {
-      label: "NAMS PRODUCTS",
+      label: "PRODUCTS",
       subtitle: "",
       link: "https://vyaparapp.in/store/nammasristiallinone2",
       dropdown: [
@@ -43,10 +47,14 @@ export default function MenuBar() {
           name: "KERAMRUTH PRODUCTS",
           link: "https://erp.keramruth.com",
         },
+        {
+          name: "NAMS PRODUCTS",
+          link: "https://vyaparapp.in/store/nammasristiallinone2",
+        },
       ],
     },
     {
-      label: "NAMS SERVICES",
+      label: "SERVICES",
       subtitle: "",
       link: "https://api1.vyaparapp.in/store/nammasristiallinone2/items/share_1de1bd",
       dropdown: [
@@ -62,16 +70,20 @@ export default function MenuBar() {
           name: "INDIAN POST OFFICE",
           link: "https://api1.vyaparapp.in/store/nammasristiallinone2/items/share_8abb13",
         },
+        {
+          name: "NAMS SERVICES",
+          link: "https://api1.vyaparapp.in/store/nammasristiallinone2/items/share_1de1bd",
+        }
       ],
     },
     {
-      label: "NAMS PRODUCTS",
+      label: "PRODUCTS",
       subtitle: "WHOLE SALE",
       link: "https://vyaparapp.in/store/namsdistribution",
     },
     {
-      label: "NAMS (SUPPLIER)",
-      subtitle: "Brands",
+      label: "DISTRIBUTOR PRODUCTS",
+      subtitle: "SUPPLIER",
       link: "https://vyaparapp.in/store/namssuppliers",
       dropdown: [
         { name: "NAMS BRANDS", link: "https://vyaparapp.in/store/namssuppliers" },
@@ -83,15 +95,14 @@ export default function MenuBar() {
       ],
     },
     {
-      label: "NAMS",
-      subtitle: "HELP CENTER",
+      label: "HELP CENTER",
       link: "#",
       dropdown: [
         { name: "ADMIN SUPPORT", subtitle: "6366354532", link: "tel:6366354532" },
-        { name: "PRODUCT TECHNICAL SUPPORT", subtitle: "6366354533", link: "tel:6366354533" },
-        { name: "CUSTOMER CARE", subtitle: "6366354534", link: "tel:6366354534" },
-        { name: "NAMS SERVICES", subtitle: "6366354536", link: "tel:6366354536" },
-        { name: "CHAT", subtitle: "6366354532", link: "https://wa.me/6366354532" },
+        { name: "PRODUCT TECHNICAL SUPPORT", subtitle: "xxxxxxxxxx", link: "#" },
+        { name: "CUSTOMER CARE", subtitle: "xxxxxxxxxx", link: "#" },
+        { name: "NAMS SERVICES", subtitle: "xxxxxxxxxx", link: "#" },
+        { name: "ASK ME ANYTHING?", subtitle: "6366354532", link: "https://wa.me/6366354532" },
       ],
     },
     { label: "JOIN NAMS", subtitle: "Zero Investment", link: "/join" },
@@ -108,17 +119,21 @@ export default function MenuBar() {
   };
 
   return (
-    <nav className="bg-blue-600 text-white">
-      <div className="max-w-6xl mx-auto px-4 lg:max-w-none lg:mx-0 lg:px-6">
-        <div className="flex items-center justify-between h-14 px-4 lg:px-6">
-          {/* Left Side (can add logo if needed) */}
-         <div className="flex-shrink-0 flex flex-row gap-4 md:gap-10 items-center">
-            <span className="text-white font-semibold text-2xl">namspro.com</span>
+    <nav className="bg-gradient-to-r from-green-50 to-blue-50 shadow-lg border-b border-green-200">
+      <div className="max-w-7xl mx-auto px-4">
+        <div className="flex items-center justify-between h-16">
+          {/* Logo & Brand */}
+          <div className="flex items-center space-x-3">
+            <img src={namsLogoEnglish} alt="NAMS Logo" className="h-10 w-10" />
+            <div>
+              <h1 className="text-xl font-bold text-red-800">NAMS</h1>
+              <p className="text-xs text-blue-600">namspro.com</p>
+            </div>
           </div>
 
 
           {/* Desktop Menu */}
-          <div className="hidden md:flex items-center space-x-4">
+          <div className="hidden lg:flex items-center space-x-1">
             {menuItems.map((item, index) => (
               <div className="relative group" key={index}>
                 <button
@@ -131,31 +146,26 @@ export default function MenuBar() {
                       openInNewTab(item.link); 
                     }
                   }}
-                  className="flex flex-col items-center text-white font-semibold px-3 py-2 rounded hover:bg-blue-700 transition"
+                  className="flex items-center px-3 py-2 text-green-700 hover:text-green-800 hover:bg-green-100 rounded-md transition-colors font-medium text-sm"
                 >
-                  <div className="flex items-center space-x-1">
-                    <span className="text-sm">{item.label}</span>
-                    {item.dropdown && <span className="text-xs">▼</span>}
-                  </div>
-                  {item.subtitle && (
-                    <span className="text-xs text-blue-100 opacity-90">{item.subtitle}</span>
-                  )}
+                  <span>{item.label}</span>
+                  {item.dropdown && <IoChevronDown className="ml-1 h-4 w-4" />}
                 </button>
 
                 {/* Dropdown */}
                 {item.dropdown && (
-                  <div className="absolute left-0 pt-2 hidden group-hover:block z-50">
-                    <div className="bg-white text-black rounded shadow-lg min-w-[220px]">
+                  <div className="absolute left-0 mt-1 hidden group-hover:block z-50">
+                    <div className="bg-white rounded-md shadow-lg border border-green-200 min-w-[240px] py-2">
                       {item.dropdown.map((sub, i) => (
                         <a
                           key={i}
                           href={sub.link}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="block px-4 py-2 hover:bg-blue-100 first:rounded-t last:rounded-b"
+                          className="block px-4 py-2 text-sm text-green-700 hover:bg-green-50 hover:text-green-800 transition-colors"
                         >
-                          <div className="font-medium text-gray-800">{sub.name}</div>
-                          {sub.subtitle && <div className="text-xs text-gray-600">{sub.subtitle}</div>}
+                          <div className="font-medium">{sub.name}</div>
+                          {sub.subtitle && <div className="text-xs text-gray-500 mt-1">{sub.subtitle}</div>}
                         </a>
                       ))}
                     </div>
@@ -165,18 +175,19 @@ export default function MenuBar() {
             ))}
           </div>
 
-        <div className="md:hidden flex justify-end flex-1">
-          <button
-            onClick={() => setOpen(!open)}
-            className="p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-white"
-          >
-            {open ? (
-              <IoCloseSharp className="h-6 w-6" />
-            ) : (
-              <IoMenu className="h-6 w-6" />
-            )}
-          </button>
-        </div>
+          {/* Mobile Menu Button */}
+          <div className="lg:hidden">
+            <button
+              onClick={() => setOpen(!open)}
+              className="p-2 rounded-md text-green-700 hover:text-green-800 hover:bg-green-100 focus:outline-none focus:ring-2 focus:ring-green-500"
+            >
+              {open ? (
+                <IoClose className="h-6 w-6" />
+              ) : (
+                <IoMenu className="h-6 w-6" />
+              )}
+            </button>
+          </div>
 
         </div>
 
@@ -184,52 +195,42 @@ export default function MenuBar() {
 
       {/* Mobile Menu */}
       {open && (
-        <div className="md:hidden bg-blue-600/95">
-          <div className="px-4 pt-2 pb-4 space-y-1">
+        <div className="lg:hidden border-t border-green-200 bg-gradient-to-r from-green-50 to-blue-50">
+          <div className="px-4 py-4 space-y-2">
             {menuItems.map((item, idx) => (
-              <div key={idx} className="border-b border-blue-500/40">
+              <div key={idx}>
                 <button
                   onClick={() => {
                     if (item.dropdown) toggleDropdown(idx);
                     else if (item.label === "JOIN NAMS") navigate('/join');
                     else if (item.link.startsWith('/')) navigate(item.link);
                     else openInNewTab(item.link);
-
                   }}
-                  className="w-full text-left text-white px-2 py-3 flex justify-between items-center"
+                  className="w-full text-left px-3 py-2 text-green-700 hover:text-green-800 hover:bg-green-100 rounded-md flex justify-between items-center font-medium"
                 >
-                  <div>
-                    <span className="font-semibold">{item.label}</span>
-                    {item.subtitle && (
-                      <div className="text-xs text-blue-100 opacity-90">
-                        {item.subtitle}
-                      </div>
-                    )}
-                  </div>
+                  <span>{item.label}</span>
                   {item.dropdown && (
-                    <span
-                      className={`transform transition-transform duration-200 ${
+                    <IoChevronDown
+                      className={`h-4 w-4 transform transition-transform duration-200 ${
                         openDropdown === idx ? "rotate-180" : "rotate-0"
                       }`}
-                    >
-                      ▼
-                    </span>
+                    />
                   )}
                 </button>
 
                 {openDropdown === idx && item.dropdown && (
-                  <div className="bg-blue-700/90">
+                  <div className="ml-4 mt-2 space-y-1">
                     {item.dropdown.map((sub, i) => (
                       <a
                         key={i}
                         href={sub.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="block px-4 py-2 text-sm hover:bg-blue-500"
+                        className="block px-3 py-2 text-sm text-green-600 hover:text-green-800 hover:bg-green-50 rounded-md"
                       >
-                        <div className="font-medium text-white">{sub.name}</div>
+                        <div className="font-medium">{sub.name}</div>
                         {sub.subtitle && (
-                          <div className="text-xs text-blue-200">
+                          <div className="text-xs text-gray-500 mt-1">
                             {sub.subtitle}
                           </div>
                         )}

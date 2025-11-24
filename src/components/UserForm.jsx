@@ -1,8 +1,7 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { FiArrowRight } from "react-icons/fi";
-import { FiArrowLeft } from "react-icons/fi";
 
 export default function UserForm() {
   const navigate = useNavigate();
@@ -19,7 +18,7 @@ export default function UserForm() {
   const [toast, setToast] = useState(null);
 
   const validate = () => {
-    let temp = {};
+    const temp = {};
     if (!formData.name.trim()) temp.name = "Name is required";
     if (!formData.mobile) temp.mobile = "Mobile number is required";
     else if (!/^[6-9]\d{9}$/.test(formData.mobile))
@@ -67,54 +66,62 @@ export default function UserForm() {
   }, [toast]);
 
   return (
-    <div className="min-h-screen w-full bg-white">
-      <div className="relative min-h-screen">
-        {/* Top Row: Back Button and Card */}
-        <div className="w-full px-4 py-4 flex items-center gap-4">
-          <button
-            onClick={() => navigate("/")}
-            className="flex-shrink-0 bg-white/90 hover:bg-white px-3 py-1 rounded-md text-sm text-gray-800 shadow flex items-center gap-1"
-          >
-            <FiArrowLeft className="text-gray-800" />
-            Back
-          </button>
+    <section className="py-4 px-4 md:py-8 bg-white">
+      <div className="max-w-7xl mx-auto">
+        {/* Page Header */}
+        <div className="text-center mb-8">
+          <h1 className="text-3xl md:text-4xl font-extrabold uppercase font-brand text-green-800 mb-2">
+            JOIN NAMS
+          </h1>
+          <p className="text-gray-600">Zero Investment - Maximum Opportunity</p>
+        </div>
 
-          {/* Info Card */}
-          <div
-            onClick={() => navigate('/info-page')}
-            className="flex-1 bg-gradient-to-r from-blue-50 to-blue-100 border border-blue-200 rounded-lg p-4 cursor-pointer hover:shadow-lg transition-all duration-300 hover:scale-100 relative"
-          >
-            <h3 className="text-lg font-bold text-blue-700 mb-1">
-              What is NAMS..?
-            </h3>
-            <p className="text-sm text-gray-600">
-              namma Sristi
-            </p>
-            <div className="absolute bottom-3 right-3">
-              <FiArrowRight className="text-blue-600 w-6 h-6 animate-bounce" />
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {/* Left Column - Info & Quick Actions */}
+          <div className="space-y-6">
+            {/* Info Card */}
+            <div
+              onClick={() => navigate('/info-page')}
+              className="bg-gradient-to-r from-green-50 to-blue-50 border border-green-200 rounded-lg p-6 cursor-pointer hover:shadow-lg transition-all duration-300 relative"
+            >
+              <h3 className="text-xl font-bold text-green-700 mb-2">
+                What is NAMS?
+              </h3>
+              <p className="text-gray-600">
+                Namma sristi - Zero Utilization. Learn about our mission and vision.
+              </p>
+              <div className="absolute bottom-4 right-4">
+                <FiArrowRight className="text-green-600 w-6 h-6" />
+              </div>
+            </div>
+
+            {/* Quick Action Buttons */}
+            <div className="bg-white rounded-lg shadow-md border border-gray-200 p-6">
+              <h3 className="text-lg font-semibold text-gray-800 mb-4">Quick Connect</h3>
+              <div className="space-y-3">
+                <button
+                  className="w-full px-6 py-3 bg-gradient-to-r from-green-600 to-blue-600 text-white rounded-lg font-semibold hover:from-green-700 hover:to-blue-700 transition-all duration-300 hover:scale-105"
+                  type="button"
+                  onClick={() => window.open('https://wa.me/916366354532?text=I%20am%20interested%20in%20Business%20or%20Career%20opportunities', '_blank', 'noopener noreferrer')}
+                >
+                  💬 Ask me anything!
+                </button>
+                <button
+                  className="w-full px-6 py-3 bg-gradient-to-r from-blue-600 to-green-600 text-white rounded-lg font-semibold hover:from-blue-700 hover:to-green-700 transition-all duration-300 hover:scale-105"
+                  type="button"
+                  onClick={() => window.open('https://wa.me/916366354532?text=I%20am%20interested%20in%20Business%20or%20Career%20opportunities', '_blank', 'noopener noreferrer')}
+                >
+                  🚀 Get career / business opportunities
+                </button>
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* Buttons Below */}
-        <div className="w-full justify-center items-center text-center flex flex-col px-4 gap-4">
-          <button
-            className="px-5 py-2 bg-blue-500 text-white rounded-md font-semibold hover:bg-blue-700 transition"
-            type="button"
-            onClick={() => window.open('https://wa.me/916366354532?text=I%20am%20interested%20in%20Business%20or%20Career%20opportunities', '_blank', 'noopener noreferrer')}
-          >
-            Ask me anything!
-          </button>
-          <button
-            className="px-5 py-2 bg-blue-500 text-white rounded-md font-semibold hover:bg-blue-700 transition"
-            type="button"
-            onClick={() => window.open('https://wa.me/916366354532?text=I%20am%20interested%20in%20Business%20or%20Career%20opportunities', '_blank', 'noopener noreferrer')}
-          >
-             Get career / business opportunities
-          </button>
-        </div>
-
-        <h6 className="text-center my-4">OR</h6>
+          {/* Right Column - Registration Form */}
+          <div className="bg-white rounded-lg shadow-md border border-gray-200 p-6">
+            <h2 className="text-xl font-semibold text-gray-800 mb-6 text-center">
+              Register Your Interest
+            </h2>
 
         {/* Toast */}
         {toast && (
@@ -129,13 +136,7 @@ export default function UserForm() {
           </div>
         )}
 
-        <div className="min-h-screen w-full bg-white">
-          <div className="max-w-4xl mx-auto w-full h-full p-8">
-            <h1 className="text-3xl font-bold text-blue-700 mb-6">
-              User Information
-            </h1>
-
-            <form onSubmit={handleSubmit} className="space-y-4 h-full overflow-auto pr-4">
+            <form onSubmit={handleSubmit} className="space-y-4">
               {/* Name */}
               <div>
                 <label className="block text-sm font-medium text-gray-700">
@@ -148,6 +149,7 @@ export default function UserForm() {
                   onChange={(e) =>
                     setFormData({ ...formData, name: e.target.value })
                   }
+                  placeholder="Enter your full name"
                   className={`mt-1 w-full px-3 py-2 border ${
                     errors.name ? "border-red-500" : "border-gray-300"
                   } rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400`}
@@ -170,6 +172,7 @@ export default function UserForm() {
                     setFormData({ ...formData, mobile: e.target.value })
                   }
                   maxLength="10"
+                  placeholder="9876543210"
                   className={`mt-1 w-full px-3 py-2 border ${
                     errors.mobile ? "border-red-500" : "border-gray-300"
                   } rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400`}
@@ -191,6 +194,7 @@ export default function UserForm() {
                   onChange={(e) =>
                     setFormData({ ...formData, pincode: e.target.value })
                   }
+                  placeholder="560001 or Bangalore"
                   className="mt-1 w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
                 />
               </div>
@@ -207,6 +211,7 @@ export default function UserForm() {
                     setFormData({ ...formData, address: e.target.value })
                   }
                   rows="2"
+                  placeholder="Enter your complete address"
                   className="mt-1 w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
                 ></textarea>
               </div>
@@ -238,28 +243,25 @@ export default function UserForm() {
               </div>
 
               {/* Buttons */}
-              <div className="flex justify-between pt-3">
+              <div className="flex flex-col sm:flex-row gap-3 sm:justify-between pt-6">
                 <button
                   type="button"
-                  onClick={() => {
-                    handleCancel();
-                    navigate(-1);
-                  }}
-                  className="px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-800 rounded-md transition"
+                  onClick={handleCancel}
+                  className="px-6 py-3 bg-gray-200 hover:bg-gray-300 text-gray-800 rounded-lg transition font-medium"
                 >
-                  Cancel
+                  Clear Form
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-md transition"
+                  className="px-6 py-3 bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700 text-white rounded-lg transition font-medium"
                 >
-                  Submit
+                  Submit Registration
                 </button>
               </div>
             </form>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

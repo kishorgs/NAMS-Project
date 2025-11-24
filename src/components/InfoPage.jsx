@@ -1,96 +1,118 @@
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
-import relations_diagram from "../images/Relations flow.jpeg";
-import automation_diagram from "../images/Automation flow.jpeg";
-import { FiArrowLeft } from 'react-icons/fi';
+import relationsDiagram from "../images/Relations flow.jpeg";
+import automationDiagram from "../images/Automation flow.jpeg";
 
 export default function InfoPage() {
-  const navigate = useNavigate();
-
   return (
-    <div className="min-h-screen w-full bg-white text-gray-800">
-      <div className="max-w-4xl mx-auto p-8">
-        <div className="flex items-center gap-4 mb-3">
-          <button 
-             onClick={() => {
-              if (window.history.length > 1) {
-                navigate(-1);
-              } else {
-                navigate("/");
-              }
-            }}
-            className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md transition-colors duration-200 shadow-sm"
-          >
-            <FiArrowLeft className="w-5 h-5" />
-            Back
-          </button>
-          
-          <h1 className="text-4xl font-extrabold text-blue-800">
+    <section className="py-4 px-4 md:py-8 bg-white">
+      <div className="max-w-7xl mx-auto">
+        {/* Page Header */}
+        <div className="text-center mb-12">
+          <h1 className="text-3xl md:text-4xl font-extrabold uppercase font-brand text-green-800 mb-2">
             About NAMS
           </h1>
+          <p className="text-xl text-gray-600 font-semibold">
+            Namma sristi — Zero Utilization
+          </p>
         </div>
 
-        <h2 className="text-xl text-blue-600 mb-6 font-semibold">
-          namma sristi — Zero Utilization
-        </h2>
+        {/* Content Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+          {/* Left Column - Vision & Mission */}
+          <div className="space-y-6">
+            {/* Vision Card */}
+            <div className="bg-white rounded-lg shadow-md border border-gray-200 p-6 hover:shadow-lg transition-shadow">
+              <div className="flex items-center mb-4">
+                <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                  <span className="text-2xl">🎆</span>
+                </div>
+                <h3 className="text-xl font-bold text-blue-700">Vision</h3>
+              </div>
+              <p className="text-gray-700 leading-relaxed">
+                To establish itself as a trustworthy institution preferred by grower members for the sale of their food products and other produce.
+              </p>
+            </div>
 
-        <div className="space-y-6 text-gray-700">
-          {/* Vision Section */}
-          <div className="bg-blue-50 p-5 rounded-lg border-l-4 border-blue-600">
-            <h3 className="text-lg font-bold text-blue-800 mb-2">Vision</h3>
-            <p className="leading-relaxed">
-              To establish itself as a trustworthy institution preferred by grower members for the sale of their food products and other produce.
-            </p>
+            {/* Mission Card */}
+            <div className="bg-white rounded-lg shadow-md border border-gray-200 p-6 hover:shadow-lg transition-shadow">
+              <div className="flex items-center mb-4">
+                <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mr-4">
+                  <span className="text-2xl">🎯</span>
+                </div>
+                <h3 className="text-xl font-bold text-green-700">Mission</h3>
+              </div>
+              <p className="text-gray-700 leading-relaxed">
+                To set up and operationalize a grading and packing unit for the members to sell their produce at remunerative prices.
+              </p>
+            </div>
           </div>
 
-          {/* Mission Section */}
-          <div className="bg-green-50 p-5 rounded-lg border-l-4 border-green-600">
-            <h3 className="text-lg font-bold text-green-800 mb-2">Mission</h3>
-            <p className="leading-relaxed">
-              To set up and operationalize a grading and packing unit for the members to sell their produce at remunerative prices.
-            </p>
-          </div>
-
-          {/* Objectives Section */}
-          <div className="bg-purple-50 p-5 rounded-lg border-l-4 border-purple-600">
-            <h3 className="text-lg font-bold text-purple-800 mb-3">Objectives</h3>
-            <ul className="space-y-3 list-none">
-              <li className="flex items-start">
-                <span className="text-purple-600 mr-3 text-xl">•</span>
-                <span className="leading-relaxed">
-                  Procuring food products and other produce grown by member cultivators and, if necessary, from other growers on an agency basis or on outright purchase basis.
-                </span>
-              </li>
-              <li className="flex items-start">
-                <span className="text-purple-600 mr-3 text-xl">•</span>
-                <span className="leading-relaxed">
-                  To enable aggregation and value addition to the product to realize better market prices for the benefit of members.
-                </span>
-              </li>
-              <li className="flex items-start">
-                <span className="text-purple-600 mr-3 text-xl">•</span>
-                <span className="leading-relaxed">
-                  Providing sale of food products and other produce grown by member cultivators and to advance loans to members on the pledge of goods.
-                </span>
-              </li>
-            </ul>
+          {/* Right Column - Objectives */}
+          <div>
+            <div className="bg-white rounded-lg shadow-md border border-gray-200 p-6 hover:shadow-lg transition-shadow">
+              <div className="flex items-center mb-6">
+                <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mr-4">
+                  <span className="text-2xl">📝</span>
+                </div>
+                <h3 className="text-xl font-bold text-red-700">Objectives</h3>
+              </div>
+              <ul className="space-y-4">
+                <li className="flex items-start">
+                  <div className="w-6 h-6 bg-red-100 rounded-full flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                    <span className="text-red-600 text-sm font-bold">1</span>
+                  </div>
+                  <span className="text-gray-700 leading-relaxed">
+                    Procuring food products and other produce grown by member cultivators and, if necessary, from other growers on an agency basis or on outright purchase basis.
+                  </span>
+                </li>
+                <li className="flex items-start">
+                  <div className="w-6 h-6 bg-red-100 rounded-full flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                    <span className="text-red-600 text-sm font-bold">2</span>
+                  </div>
+                  <span className="text-gray-700 leading-relaxed">
+                    To enable aggregation and value addition to the product to realize better market prices for the benefit of members.
+                  </span>
+                </li>
+                <li className="flex items-start">
+                  <div className="w-6 h-6 bg-red-100 rounded-full flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                    <span className="text-red-600 text-sm font-bold">3</span>
+                  </div>
+                  <span className="text-gray-700 leading-relaxed">
+                    Providing sale of food products and other produce grown by member cultivators and to advance loans to members on the pledge of goods.
+                  </span>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
 
-        {/* Images Section */}
-        <div className="flex flex-col items-center gap-6 mt-8">
-          <img
-            src={relations_diagram}
-            alt="NAMS Description 1"
-            className="w-full h-auto rounded-lg shadow-lg object-cover"
-          />
-          <img
-            src={automation_diagram}
-            alt="NAMS Description 2"
-            className="w-full h-auto rounded-lg shadow-lg object-cover"
-          />
+        {/* Process Flow Section */}
+        <div className="text-center mb-8">
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-800 mb-2">
+            Our Process Flow
+          </h2>
+          <p className="text-gray-600">Understanding NAMS Operations</p>
+        </div>
+
+        {/* Images Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="bg-white rounded-lg shadow-md border border-gray-200 p-4 hover:shadow-lg transition-shadow">
+            <h3 className="text-lg font-semibold text-gray-800 mb-4 text-center">Relations Flow</h3>
+            <img
+              src={relationsDiagram}
+              alt="NAMS Relations Flow"
+              className="w-full h-auto rounded-lg object-cover"
+            />
+          </div>
+          <div className="bg-white rounded-lg shadow-md border border-gray-200 p-4 hover:shadow-lg transition-shadow">
+            <h3 className="text-lg font-semibold text-gray-800 mb-4 text-center">Automation Flow</h3>
+            <img
+              src={automationDiagram}
+              alt="NAMS Automation Flow"
+              className="w-full h-auto rounded-lg object-cover"
+            />
+          </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
